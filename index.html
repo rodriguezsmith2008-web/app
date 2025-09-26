@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pregunta Divertida</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>¿Quieres ser mi novia?</h1>
+    <div id="zonaJuego">
+      <button id="btnSi">💖 Sí 💖</button>
+      <button id="btnNo">🙈 No 🙈</button>
+    </div>
+  </div>
+
+  <script>
+    const btnSi = document.getElementById("btnSi");
+    const btnNo = document.getElementById("btnNo");
+    const zona  = document.getElementById("zonaJuego");
+
+    btnSi.addEventListener("click", () => {
+      alert("¡Sabía que dirías que SÍ! 💖✨");
+    });
+
+    function moverBoton() {
+      const zonaRect = zona.getBoundingClientRect();
+      const maxX = zonaRect.width  - btnNo.offsetWidth;
+      const maxY = zonaRect.height - btnNo.offsetHeight;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      btnNo.style.left = `${x}px`;
+      btnNo.style.top  = `${y}px`;
+    }
+
+    // Para móvil y escritorio
+    btnNo.addEventListener("touchstart", moverBoton);
+    btnNo.addEventListener("click", moverBoton);
+  </script>
+</body>
+</html>
